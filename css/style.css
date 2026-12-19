@@ -1,0 +1,287 @@
+:root {
+      --void: #000000;
+      --charcoal: #333333;
+      --steel: #666666;
+      --silver: #999999;
+      --concrete: #CCCCCC;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--void);
+      color: var(--concrete);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      body { cursor: auto; }
+      #custom-cursor-dot, #custom-cursor-ring { display: none !important; }
+    }
+
+    /* Full-screen Liquid Metaball & Ripple Overlay */
+    #liquid-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 45;
+    }
+
+    /* Custom Magnetic Cursor */
+    #custom-cursor-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 8px;
+      height: 8px;
+      background-color: var(--concrete);
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 60;
+      transform: translate(-50%, -50%);
+      mix-blend-mode: difference;
+      transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease;
+    }
+
+    #custom-cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 40px;
+      height: 40px;
+      border: 1.5px solid var(--silver);
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 59;
+      transform: translate(-50%, -50%);
+      mix-blend-mode: difference;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #000000;
+      transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  height 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.2s ease,
+                  border-color 0.2s ease;
+    }
+
+    #custom-cursor-ring.is-expanded {
+      width: 72px;
+      height: 72px;
+      background-color: var(--concrete);
+      border-color: var(--concrete);
+    }
+
+    /* SVG Liquid Distortion Target */
+    .liquid-target {
+      filter: url(#liquid-distort);
+      will-change: filter, transform;
+    }
+
+    /* Staggered Hero Slide-Up Reveal */
+    @keyframes heroReveal {
+      from {
+        opacity: 0;
+        transform: translateY(60px) skewY(2deg);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) skewY(0deg);
+      }
+    }
+
+    .hero-reveal {
+      opacity: 0;
+      animation: heroReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* 3D Translucent Monochrome ML Core Unit */
+    .hero-device-stage {
+      perspective: 1200px;
+    }
+
+    @keyframes deviceBob {
+      0%, 100% { transform: translateY(0px) rotateZ(-1.2deg); }
+      50% { transform: translateY(-16px) rotateZ(1.2deg); }
+    }
+
+    .hero-device-bob {
+      animation: deviceBob 5.2s ease-in-out infinite;
+      transform-style: preserve-3d;
+      zoom: 1.25;
+    }
+
+    .hero-device-tilt {
+      transform-style: preserve-3d;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    @keyframes glassSweep {
+      0% { transform: translateX(-140%) skewX(-22deg); }
+      42%, 100% { transform: translateX(240%) skewX(-22deg); }
+    }
+
+    .glass-sheen {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-sheen::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 48%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(204, 204, 204, 0.28) 50%,
+        transparent 100%
+      );
+      animation: glassSweep 4.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* CRT Scanlines */
+    .crt-scanlines {
+      background-image: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.35) 0px,
+        rgba(0, 0, 0, 0.35) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+    }
+
+    /* Animated Oscilloscope Curve */
+    @keyframes drawCurve {
+      0% { stroke-dashoffset: 260; }
+      55% { stroke-dashoffset: 0; }
+      85% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -260; }
+    }
+
+    .osc-path {
+      stroke-dasharray: 260;
+      stroke-dashoffset: 260;
+      animation: drawCurve 3.2s ease-in-out infinite;
+    }
+
+    /* Scanner Sweep for Project Cards */
+    @keyframes scanLine {
+      0% { top: -10%; opacity: 0; }
+      15% { opacity: 0.7; }
+      85% { opacity: 0.7; }
+      100% { top: 110%; opacity: 0; }
+    }
+
+    .scanner-beam {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #CCCCCC, transparent);
+      animation: scanLine 3.6s linear infinite;
+    }
+
+    /* 3D Tilt Project Card with Dynamic Glare */
+    .project-card {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease;
+      will-change: transform;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        420px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+        rgba(204, 204, 204, 0.16),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .project-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Animated Footer Liquid Waves */
+    @keyframes waveShift1 {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(-6%); }
+      100% { transform: translateX(0); }
+    }
+
+    @keyframes waveShift2 {
+      0% { transform: translateX(-4%); }
+      50% { transform: translateX(4%); }
+      100% { transform: translateX(-4%); }
+    }
+
+    .wave-1 { animation: waveShift1 12s ease-in-out infinite; }
+    .wave-2 { animation: waveShift2 16s ease-in-out infinite; }
+    .wave-3 { animation: waveShift1 20s ease-in-out infinite reverse; }
+
+    /* Bar Pulse inside mini hardware visuals */
+    @keyframes barPulse {
+      0%, 100% { transform: scaleY(0.3); }
+      50% { transform: scaleY(1); }
+    }
+    .bar-pulse {
+      transform-origin: bottom;
+      animation: barPulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-slow { animation: spinSlow 6s linear infinite; }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #000000; }
+    ::-webkit-scrollbar-thumb { background: #666666; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #CCCCCC; }
+
+.hero-word-top { animation-delay: 0.05s; }
+.hero-word-bottom {
+  -webkit-text-stroke: 1.5px #666666;
+  animation-delay: 0.05s;
+}
+.hero-device-reveal { animation-delay: 0.25s; }
+.bar-delay-0 { animation-delay: 0s; }
+.bar-delay-200ms { animation-delay: 0.2s; }
+.bar-delay-350ms { animation-delay: 0.35s; }
+.bar-delay-500ms { animation-delay: 0.5s; }
+.bar-delay-150ms { animation-delay: 0.15s; }
+.scanner-beam-delay-1s { animation-delay: 1s; }

@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHOBHRAAJ PAUL — Applied ML &amp; AI Portfolio</title>
+
+  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind.config.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+
+
+
+</head>
+<body class="font-sans antialiased selection:bg-concrete selection:text-void">
+
+  <!-- SVG LIQUID TURBULENCE DISTORTION FILTER (Driven dynamically by mouse/scroll velocity) -->
+  <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
+    <defs>
+      <filter id="liquid-distort" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence
+          id="turb-node"
+          type="fractalNoise"
+          baseFrequency="0.08 0.012"
+          numOctaves="2"
+          seed="7"
+          result="noise"
+        />
+        <feDisplacementMap
+          id="disp-node"
+          in="SourceGraphic"
+          in2="noise"
+          scale="1"
+          xChannelSelector="R"
+          yChannelSelector="G"
+        />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- 1. LIQUID METABALL & RIPPLE CANVAS OVERLAY -->
+  <canvas id="liquid-canvas" aria-hidden="true"></canvas>
+
+  <!-- CUSTOM MAGNETIC CURSOR -->
+  <div id="custom-cursor-dot" aria-hidden="true"></div>
+  <div id="custom-cursor-ring" aria-hidden="true"><span id="cursor-label"></span></div>
+
+  <!-- STICKY MINIMAL MONOCHROME HEADER -->
+  <header class="sticky top-0 z-40 bg-void/80 backdrop-blur-md border-b border-charcoal">
+    <nav class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="magnetic flex items-center gap-2.5 group" data-cursor="TOP">
+        <div id="nav-spin-mark" class="w-8 h-8 rounded-md bg-concrete text-void flex items-center justify-center">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+            <path d="M5 5L19 19M19 5L5 19" />
+          </svg>
+        </div>
+        <span class="font-mono text-xs font-bold tracking-widest uppercase text-concrete hidden sm:inline">SP // AI</span>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <a href="#works" class="magnetic px-3.5 py-1.5 rounded-full border border-steel text-concrete font-mono text-[11px] font-bold uppercase tracking-wider hover:bg-concrete hover:text-void transition-colors" data-cursor="GO">
+          Works
+        </a>
+        <a href="#profile" class="magnetic px-3.5 py-1.5 rounded-full border border-steel text-concrete font-mono text-[11px] font-bold uppercase tracking-wider hover:bg-concrete hover:text-void transition-colors" data-cursor="GO">
+          Profile
+        </a>
+        <a href="#contact" class="magnetic px-3.5 py-1.5 rounded-full bg-concrete text-void font-mono text-[11px] font-bold uppercase tracking-wider hover:bg-silver transition-colors" data-cursor="PING">
+          Contact
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- 2. ULTRA-DYNAMIC HERO LANDING PAGE -->
+    <section id="hero" class="relative min-h-[calc(100vh-64px)] bg-void border-b border-charcoal flex flex-col justify-between overflow-hidden px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+      <!-- Interactive Monochrome Particle & Fluid Wave Field Canvas -->
+      <canvas id="wave-field-canvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+
+      <!-- Top Hero Status Bar -->
+      <div class="relative z-20 max-w-[1440px] w-full mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-charcoal/70 border border-steel font-mono text-[11px] text-concrete uppercase tracking-wider">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-concrete opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-concrete"></span>
+          </span>
+          <span>Applied Machine Learning &amp; AI</span>
+        </div>
+        <div class="font-mono text-[11px] text-silver uppercase tracking-widest border border-charcoal bg-void/70 px-3 py-1 rounded-full">
+          BHILAI, IN // B.TECH 8.9 SPI
+        </div>
+      </div>
+
+      <!-- Center Stage: Oversized Liquid-Distorted Typography + Floating 3D ML Core Unit -->
+      <div class="relative z-20 my-auto py-8 sm:py-12 flex items-center justify-center">
+        <!-- Oversized Kinetic Edge-to-Edge Display Typography -->
+        <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none select-none overflow-hidden">
+          <h1 id="hero-word-top" class="hero-word-top liquid-target hero-reveal font-display font-extrabold text-[19vw] sm:text-[15.5vw] leading-[0.82] tracking-[-0.06em] text-concrete uppercase whitespace-nowrap" >
+            SHOBHRAAJ
+          </h1>
+          <span id="hero-word-bottom" class="hero-word-bottom liquid-target hero-reveal font-display font-extrabold text-[18vw] sm:text-[13.5vw] leading-[0.85] tracking-[-0.06em] text-transparent uppercase whitespace-nowrap" >
+            PAUL
+          </span>
+        </div>
+
+        <!-- Centered Floating 3D Translucent Monochrome ML Core Unit -->
+        <div class="hero-device-stage hero-device-reveal relative z-30 hero-reveal" >
+          <div class="hero-device-bob">
+            <div id="ml-core-unit" data-cursor="TILT" class="hero-device-tilt glass-sheen w-[265px] sm:w-[325px] rounded-[28px] p-4 sm:p-5 bg-charcoal/55 backdrop-blur-xl border border-silver/70 shadow-[0_24px_60px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(204,204,204,0.4)]">
+
+              <!-- Internal Monochrome Circuit Trace SVG -->
+              <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none rounded-[28px]" viewBox="0 0 320 420" fill="none">
+                <path d="M24 90 H90 L120 120 H296" stroke="#CCCCCC" stroke-width="1.5" />
+                <path d="M40 310 H140 L170 280 H285" stroke="#999999" stroke-width="1.5" />
+                <path d="M80 390 V340 L110 310" stroke="#CCCCCC" stroke-width="1.5" />
+                <circle cx="120" cy="120" r="4" fill="#CCCCCC" />
+                <circle cx="170" cy="280" r="4" fill="#999999" />
+              </svg>
+
+              <!-- Top Hardware Header -->
+              <div class="relative z-10 flex items-center justify-between mb-3">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-mono text-[10px] font-bold uppercase tracking-widest bg-void text-concrete border border-steel px-2 py-0.5 rounded">
+                  NOW-HERE
+                </span>
+                </div>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest bg-void text-concrete border border-steel px-2 py-0.5 rounded">
+                  ML-CORE v2.6
+                </span>
+              </div>
+
+              <!-- Live Monochrome Oscilloscope / Loss Curve CRT Screen -->
+              <div class="relative z-10 rounded-xl bg-void border border-steel p-3 overflow-hidden h-[168px] sm:h-[186px] flex flex-col justify-between crt-scanlines">
+                <div class="flex items-center justify-between font-mono text-[10px] text-silver">
+                  <span class="flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse"></span>
+                    <span>PROJECT OVERVIEW</span>
+                  </span>
+                  <span id="crt-label" class="text-concrete">01/04</span>
+                </div>
+
+                <!-- Dynamic Modes -->
+                <div class="flex-1 flex flex-col items-center justify-center my-1">
+                  <!-- Mode 0: SynthCode -->
+                  <div id="crt-0" class="w-full text-center">
+                    <svg class="w-full h-16 mb-1" viewBox="0 0 220 60" fill="none">
+                      <line x1="8" y1="52" x2="212" y2="52" stroke="#333333" stroke-width="1" />
+                      <path class="osc-path" d="M10 10 C45 14, 70 40, 110 44 C150 48, 180 49, 210 50" stroke="#CCCCCC" stroke-width="2.5" stroke-linecap="round" />
+                      <path class="osc-path" d="M10 22 C50 28, 82 44, 120 47 C160 49, 185 50, 210 51" stroke="#666666" stroke-width="1.5" stroke-dasharray="4 4" />
+                    </svg>
+                    <p class="font-display font-extrabold text-lg sm:text-xl text-concrete tracking-tight">SYNTHCODE // 94.2%</p>
+                  </div>
+
+                  <!-- Mode 1: Fashion-MNIST -->
+                  <div id="crt-1" class="hidden w-full text-center">
+                    <p class="font-mono text-[10px] text-silver uppercase tracking-widest mb-1">PyTorch ANN</p>
+                    <p class="font-display font-extrabold text-lg sm:text-xl text-concrete tracking-tight mb-2">FASHION-MNIST // 83% ACC</p>
+                    <p class="font-mono text-[10px] text-steel">784 → 128 → 64 → 32 → 10</p>
+                  </div>
+
+                  <!-- Mode 2: Titanic -->
+                  <div id="crt-2" class="hidden w-full text-center">
+                    <p class="font-mono text-[10px] text-silver uppercase tracking-widest mb-1">9 Models · 5-Fold CV</p>
+                    <p class="font-display font-extrabold text-lg sm:text-xl text-concrete tracking-tight mb-2">TITANIC // 80.9% ACC</p>
+                    <div class="w-full h-2 bg-charcoal rounded-full overflow-hidden">
+                      <div class="h-full w-[80.9%] bg-concrete"></div>
+                    </div>
+                  </div>
+
+                  <!-- Mode 3: AgriProcure -->
+                  <div id="crt-3" class="hidden w-full text-center">
+                    <p class="font-mono text-[10px] text-silver uppercase tracking-widest mb-1">Flask · MySQL / SQLite</p>
+                    <p class="font-display font-extrabold text-lg sm:text-xl text-concrete tracking-tight mb-1.5">AGRI-PROCURE // LIVE</p>
+                    <p class="font-mono text-[10px] text-silver">QUOTA &amp; MOISTURE API: CHECK</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between font-mono text-[9px] text-steel border-t border-charcoal pt-1.5">
+                  <span>FPS: 60</span>
+                  <span>NODE: ACTIVE</span>
+                </div>
+              </div>
+
+              <!-- Tactile Monochrome D-Pad + Clickable A/B Buttons -->
+              <div class="relative z-10 mt-5 flex items-center justify-between px-1">
+                <div class="relative w-[72px] h-[72px] flex items-center justify-center">
+                  <div class="absolute w-6 h-[68px] bg-void border border-steel rounded"></div>
+                  <div class="absolute w-[68px] h-6 bg-void border border-steel rounded"></div>
+                  <div class="relative w-3.5 h-3.5 rounded-full bg-silver"></div>
+                </div>
+
+                <div class="flex flex-col gap-1.5 opacity-60">
+                  <span class="w-8 h-1 rounded-full bg-silver"></span>
+                  <span class="w-8 h-1 rounded-full bg-silver"></span>
+                  <span class="w-8 h-1 rounded-full bg-silver"></span>
+                </div>
+
+                <div class="flex items-center gap-2.5 -rotate-12">
+                  <button type="button" data-crt-step="-1" data-cursor="PREV" aria-label="Previous screen" class="w-9 h-9 rounded-full bg-charcoal border border-silver text-concrete font-mono text-[10px] font-bold hover:bg-concrete hover:text-void transition-colors cursor-pointer">
+                    B
+                  </button>
+                  <button type="button" data-crt-step="1" data-cursor="NEXT" aria-label="Next screen" class="w-9 h-9 rounded-full bg-concrete border border-concrete text-void font-mono text-[10px] font-bold -mt-4 hover:bg-silver transition-colors cursor-pointer">
+                    A
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Live Telemetry Bar -->
+      <div class="relative z-20 max-w-[1440px] w-full mx-auto pt-4 border-t border-charcoal flex flex-col lg:flex-row items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-5 font-mono text-[11px] text-silver uppercase tracking-wider">
+          <span id="telemetry-coords">XY: 0000, 0000</span>
+          <span class="text-steel">|</span>
+          <span id="telemetry-vel" class="text-concrete">VEL: 000 px/s</span>
+          <span class="text-steel hidden sm:inline">|</span>
+          <span class="text-concrete">BHILAI, IN // OPEN FOR ML &amp; AI INTERNSHIPS</span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="#works" class="magnetic px-5 py-2.5 rounded-full bg-concrete text-void font-mono text-xs font-bold uppercase tracking-wider hover:bg-silver transition-colors" data-cursor="VIEW">
+            Explore Works
+          </a>
+          <button type="button" data-copy-text="shobhraajpaul8@gmail.com" data-copy-message="Email copied!" class="magnetic px-5 py-2.5 rounded-full border border-silver text-concrete font-mono text-xs font-bold uppercase tracking-wider hover:bg-concrete hover:text-void transition-colors cursor-pointer" data-cursor="COPY">
+            Copy Email
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SCROLL-REACTIVE DOUBLE-TRACK KINETIC MARQUEE -->
+    <section class="overflow-hidden border-b border-charcoal select-none" aria-label="Technical Stack Marquee">
+      <!-- Track 1: #333333 surface -->
+      <div class="bg-charcoal text-concrete py-3 overflow-hidden border-b border-void">
+        <div id="marquee-track-1" class="flex w-max items-center gap-8 font-mono text-xs sm:text-sm font-bold uppercase tracking-widest will-change-transform">
+          <span>PYTORCH</span><span class="text-silver">·</span>
+          <span>SCIKIT-LEARN</span><span class="text-silver">·</span>
+          <span>FASTAPI</span><span class="text-silver">·</span>
+          <span>FLASK</span><span class="text-silver">·</span>
+          <span>REACT</span><span class="text-silver">·</span>
+          <span>XGBOOST</span><span class="text-silver">·</span>
+          <span>HUGGING FACE TRANSFORMERS</span><span class="text-silver">·</span>
+          <span>DOCKER</span><span class="text-silver">·</span>
+          <span>GITHUB ACTIONS</span><span class="text-silver">·</span>
+          <span>SQLITE/MYSQL</span><span class="text-silver">·</span>
+          <span>PYTORCH</span><span class="text-silver">·</span>
+          <span>SCIKIT-LEARN</span><span class="text-silver">·</span>
+          <span>FASTAPI</span><span class="text-silver">·</span>
+          <span>FLASK</span><span class="text-silver">·</span>
+          <span>REACT</span><span class="text-silver">·</span>
+          <span>XGBOOST</span><span class="text-silver">·</span>
+          <span>HUGGING FACE TRANSFORMERS</span><span class="text-silver">·</span>
+          <span>DOCKER</span><span class="text-silver">·</span>
+          <span>GITHUB ACTIONS</span><span class="text-silver">·</span>
+          <span>SQLITE/MYSQL</span><span class="text-silver">·</span>
+        </div>
+      </div>
+
+      <!-- Track 2: #CCCCCC contrast surface -->
+      <div class="bg-concrete text-void py-2.5 overflow-hidden">
+        <div id="marquee-track-2" class="flex w-max items-center gap-8 font-mono text-xs font-bold uppercase tracking-widest will-change-transform">
+          <span>APPLIED ML</span><span class="text-steel">//</span>
+          <span>CODEBERT</span><span class="text-steel">//</span>
+          <span>DATA ENGINEERING</span><span class="text-steel">//</span>
+          <span>REST APIS</span><span class="text-steel">//</span>
+          <span>8.9 SPI</span><span class="text-steel">//</span>
+          <span>GDG HACKATHON 2ND PLACE</span><span class="text-steel">//</span>
+          <span>BUDGET QUEST 2026 FINALIST</span><span class="text-steel">//</span>
+          <span>NSS PRE-RD CAMP</span><span class="text-steel">//</span>
+          <span>APPLIED ML</span><span class="text-steel">//</span>
+          <span>CODEBERT</span><span class="text-steel">//</span>
+          <span>DATA ENGINEERING</span><span class="text-steel">//</span>
+          <span>REST APIS</span><span class="text-steel">//</span>
+          <span>8.9 SPI</span><span class="text-steel">//</span>
+          <span>GDG HACKATHON 2ND PLACE</span><span class="text-steel">//</span>
+          <span>BUDGET QUEST 2026 FINALIST</span><span class="text-steel">//</span>
+          <span>NSS PRE-RD CAMP</span><span class="text-steel">//</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 3D MAGNETIC PROJECT SHOWCASE ("WORKS") -->
+    <section id="works" class="bg-void border-b border-charcoal py-16 sm:py-24">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div>
+            <p class="font-mono text-xs text-silver uppercase tracking-widest mb-2">01 // Project Archive</p>
+            <h2 class="font-display font-extrabold text-4xl sm:text-6xl text-concrete tracking-tight uppercase">
+              Selected Works
+            </h2>
+          </div>
+
+          <!-- Filter Pills with Animated Sliding Active Indicator -->
+          <div id="filter-bar" class="relative inline-flex p-1 rounded-full bg-charcoal border border-steel">
+            <div id="filter-indicator" class="absolute top-1 bottom-1 left-1 rounded-full bg-concrete transition-all duration-300 ease-out"></div>
+            <button type="button" data-filter="ALL" class="filter-btn relative z-10 px-4 py-1.5 rounded-full font-mono text-xs font-bold uppercase tracking-wider text-void cursor-pointer">
+              ALL
+            </button>
+            <button type="button" data-filter="ML & AI" class="filter-btn relative z-10 px-4 py-1.5 rounded-full font-mono text-xs font-bold uppercase tracking-wider text-concrete cursor-pointer">
+              ML &amp; AI
+            </button>
+            <button type="button" data-filter="FULL-STACK" class="filter-btn relative z-10 px-4 py-1.5 rounded-full font-mono text-xs font-bold uppercase tracking-wider text-concrete cursor-pointer">
+              FULL-STACK
+            </button>
+          </div>
+        </div>
+
+        <div id="works-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MONOCHROME PROFILE BENTO ("PROFILE") -->
+    <section id="profile" class="bg-void border-b border-charcoal py-16 sm:py-24">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12 reveal">
+          <p class="font-mono text-xs text-silver uppercase tracking-widest mb-2">02 // Specifications</p>
+          <h2 class="font-display font-extrabold text-4xl sm:text-6xl text-concrete tracking-tight uppercase">
+            Profile &amp; Stack
+          </h2>
+        </div>
+
+        <!-- Technical Skills Bento -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6 reveal">
+          <div class="bg-charcoal/40 border border-steel rounded-2xl p-6 lg:col-span-2">
+            <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded bg-concrete text-void">ML &amp; Deep Learning</span>
+            <p class="mt-4 text-sm sm:text-base text-concrete/90 leading-relaxed">
+              Neural Networks (ANN), CNN and RNN/LSTM (coursework), Random Forest, Bagging, AdaBoost, Gradient Boosting, XGBoost, GridSearchCV / RandomizedSearchCV, Hugging Face Transformers.
+            </p>
+          </div>
+
+          <div class="bg-concrete text-void rounded-2xl p-6">
+            <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded bg-void text-concrete">Languages</span>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded border border-void/30 font-mono text-xs font-bold">Python</span>
+              <span class="px-2.5 py-1 rounded border border-void/30 font-mono text-xs font-bold">C</span>
+              <span class="px-2.5 py-1 rounded border border-void/30 font-mono text-xs font-bold">SQL</span>
+              <span class="px-2.5 py-1 rounded border border-void/30 font-mono text-xs font-bold">JavaScript</span>
+              <span class="px-2.5 py-1 rounded border border-void/30 font-mono text-xs font-bold">HTML</span>
+              <span class="px-2.5 py-1 rounded border border-void/30 font-mono text-xs font-bold">CSS</span>
+            </div>
+          </div>
+
+          <div class="bg-charcoal/40 border border-charcoal hover:border-steel transition-colors rounded-2xl p-6">
+            <span class="font-mono text-[11px] font-bold uppercase text-silver">Frameworks</span>
+            <p class="mt-3 font-mono text-xs sm:text-sm text-concrete leading-relaxed">
+              PyTorch · Scikit-learn · FastAPI · Flask · React · REST APIs
+            </p>
+          </div>
+
+          <div class="bg-charcoal/40 border border-charcoal hover:border-steel transition-colors rounded-2xl p-6">
+            <span class="font-mono text-[11px] font-bold uppercase text-silver">Data &amp; Viz</span>
+            <p class="mt-3 font-mono text-xs sm:text-sm text-concrete leading-relaxed">
+              Pandas · NumPy · Matplotlib · Seaborn
+            </p>
+          </div>
+
+          <div class="bg-charcoal/40 border border-charcoal hover:border-steel transition-colors rounded-2xl p-6">
+            <span class="font-mono text-[11px] font-bold uppercase text-silver">Databases &amp; Tools</span>
+            <p class="mt-3 font-mono text-xs sm:text-sm text-concrete leading-relaxed">
+              SQLite · MySQL · Git · GitHub Actions · Docker · Jupyter · VS Code · PyCharm
+            </p>
+          </div>
+        </div>
+
+        <!-- Education & Achievements Split -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4 reveal">
+          <div class="bg-charcoal/30 border border-charcoal rounded-2xl p-6 sm:p-8">
+            <h3 class="font-display font-bold text-xl uppercase text-concrete mb-6 tracking-wide">Education</h3>
+            <div class="relative border-l border-steel pl-6 space-y-6">
+              <div class="relative">
+                <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-concrete"></span>
+                <p class="font-mono text-[11px] text-silver uppercase">Aug 2025 – Present</p>
+                <h4 class="font-display font-bold text-lg text-concrete mt-1">B.Tech CSE (AI/ML)</h4>
+                <p class="text-sm text-silver">Shri Shankaracharya Technical Campus, Bhilai</p>
+                <span class="inline-block mt-1.5 font-mono text-xs font-bold px-2 py-0.5 rounded bg-charcoal text-concrete border border-steel">8.9 SPI</span>
+              </div>
+              <div class="relative">
+                <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-steel"></span>
+                <p class="font-mono text-[11px] text-silver uppercase">March 2025</p>
+                <h4 class="font-display font-bold text-lg text-concrete mt-1">Intermediate (HSC), CGBSE</h4>
+                <span class="font-mono text-xs text-silver">79.6%</span>
+              </div>
+              <div class="relative">
+                <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-steel"></span>
+                <p class="font-mono text-[11px] text-silver uppercase">March 2023</p>
+                <h4 class="font-display font-bold text-lg text-concrete mt-1">Secondary (SSC), CGBSE</h4>
+                <span class="font-mono text-xs text-silver">88.67%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-charcoal/30 border border-charcoal rounded-2xl p-6 sm:p-8">
+            <h3 class="font-display font-bold text-xl uppercase text-concrete mb-6 tracking-wide">Achievements</h3>
+            <div class="space-y-3">
+              <div class="p-4 rounded-xl bg-charcoal/60 border border-steel">
+                <p class="font-display font-bold text-base text-concrete">National Finalist, Budget Quest 2026</p>
+                <p class="text-xs text-silver mt-0.5">IIIT Naya Raipur</p>
+              </div>
+              <div class="p-4 rounded-xl bg-concrete text-void">
+                <p class="font-display font-bold text-base">2nd Position, GDG Hackathon</p>
+                <p class="text-xs text-charcoal mt-0.5">GDG SSTC Bhilai</p>
+              </div>
+              <div class="p-4 rounded-xl bg-charcoal/60 border border-charcoal">
+                <p class="font-display font-bold text-base text-concrete">Google Solution Challenge 2026: Build with AI</p>
+                <p class="text-xs text-silver mt-0.5">Prototype submitted (Volunteer-AI)</p>
+              </div>
+              <div class="p-4 rounded-xl bg-charcoal/60 border border-charcoal">
+                <p class="font-display font-bold text-base text-concrete">NSS Pre-Republic Day (Pre-RD) Parade Camp</p>
+                <p class="text-xs text-silver mt-0.5">Central Zone</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certifications (2026) -->
+        <div class="bg-charcoal/30 border border-steel rounded-2xl p-6 sm:p-8 reveal">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="font-display font-bold text-xl uppercase text-concrete tracking-wide">Certifications (2026)</h3>
+            <span class="font-mono text-xs text-silver uppercase tracking-widest">DataCamp &amp; IBM SkillsBuild</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+            <div>
+              <p class="font-mono text-xs font-bold uppercase text-concrete mb-1.5">DataCamp</p>
+              <p class="text-silver leading-relaxed">
+                AI Fundamentals · Understanding ML · Intro &amp; Intermediate Deep Learning with PyTorch · DSA in Python · Intro to SQL
+              </p>
+            </div>
+            <div>
+              <p class="font-mono text-xs font-bold uppercase text-concrete mb-1.5">IBM SkillsBuild</p>
+              <p class="text-silver leading-relaxed">Getting Started with AI</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. ANIMATED LIQUID-WAVE FOOTER ("REACH OUT") -->
+  <footer id="contact" class="relative bg-void overflow-hidden pt-28 pb-12">
+    <!-- Continuously Undulating Monochrome SVG Liquid Waves -->
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-full overflow-hidden opacity-60" aria-hidden="true">
+      <svg class="wave-3 absolute bottom-0 w-[130%] h-72 text-charcoal" viewBox="0 0 1440 320" fill="currentColor" preserveAspectRatio="none">
+        <path d="M0,192L60,176C120,160,240,128,360,138.7C480,149,600,203,720,213.3C840,224,960,192,1080,165.3C1200,139,1320,117,1380,106.7L1440,96L1440,320L0,320Z"></path>
+      </svg>
+      <svg class="wave-2 absolute bottom-0 w-[130%] h-56 text-steel/50" viewBox="0 0 1440 320" fill="currentColor" preserveAspectRatio="none">
+        <path d="M0,224L80,208C160,192,320,160,480,176C640,192,800,256,960,250.7C1120,245,1280,171,1360,133.3L1440,96L1440,320L0,320Z"></path>
+      </svg>
+      <svg class="wave-1 absolute bottom-0 w-[130%] h-40 text-silver/25" viewBox="0 0 1440 320" fill="currentColor" preserveAspectRatio="none">
+        <path d="M0,128L60,154.7C120,181,240,235,360,229.3C480,224,600,160,720,154.7C840,149,960,203,1080,224C1200,245,1320,235,1380,229.3L1440,224L1440,320L0,320Z"></path>
+      </svg>
+    </div>
+
+    <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="font-mono text-xs text-silver uppercase tracking-widest mb-4">03 // Open for Applied AI &amp; ML Internships</p>
+
+      <h2 class="liquid-target font-display font-extrabold text-[15vw] sm:text-[11vw] leading-[0.86] tracking-[-0.05em] uppercase text-concrete select-none mb-12">
+        REACH OUT
+      </h2>
+
+      <!-- Magnetic One-Click Copy Pills -->
+      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-16">
+        <button type="button" data-copy-text="shobhraajpaul8@gmail.com" data-copy-message="Email copied!" data-cursor="COPY" class="magnetic px-6 py-3 rounded-full bg-void/80 text-concrete border border-silver font-mono text-xs sm:text-sm font-bold hover:bg-silver transition-colors cursor-pointer">
+          shobhraajpaul8@gmail.com
+        </button>
+        <button type="button" data-copy-text="shobhraajpaul75@gmail.com" data-copy-message="Email copied!" data-cursor="COPY" class="magnetic px-6 py-3 rounded-full bg-concrete text-void font-mono text-xs sm:text-sm font-bold hover:bg-silver transition-colors cursor-pointer">
+          shobhraajpaul75@gmail.com
+        </button>
+        <button type="button" data-copy-text="+91 9399228311" data-copy-message="Phone copied!" data-cursor="COPY" class="magnetic px-6 py-3 rounded-full bg-void/80 text-concrete border border-silver font-mono text-xs sm:text-sm font-bold hover:bg-concrete hover:text-void transition-colors cursor-pointer">
+          +91 9399228311
+        </button>
+        <a href="https://github.com/Shobhraaj" target="_blank" rel="noopener noreferrer" class="magnetic px-6 py-3 rounded-full bg-void/80 text-concrete border border-steel font-mono text-xs sm:text-sm font-bold hover:bg-concrete hover:text-void transition-colors cursor-pointer">
+          GitHub: Shobhraaj
+        </a>
+        <a href="https://www.linkedin.com/in/shobhraajpaul/" target="_blank" rel="noopener noreferrer" class="magnetic px-6 py-3 rounded-full bg-void/80 text-concrete border border-steel font-mono text-xs sm:text-sm font-bold hover:bg-concrete hover:text-void transition-colors cursor-pointer">
+          LinkedIn: shobhraajpaul
+        </a>
+      </div>
+
+      <div class="pt-6 border-t border-charcoal flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] text-silver uppercase tracking-widest">
+        <span>© 2026 Shobhraaj Paul</span>
+        <span>Pure Monochrome · SINCE 2007</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CASE STUDY MODAL -->
+  <div id="case-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-void/85 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="w-full max-w-2xl bg-void border border-silver rounded-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="bg-charcoal px-6 py-4 flex items-center justify-between border-b border-steel">
+        <div class="flex items-center gap-2 font-mono text-xs font-bold uppercase text-concrete tracking-widest">
+          <span id="modal-num">01</span>
+          <span class="text-steel">//</span>
+          <span id="modal-year">2026</span>
+        </div>
+        <button type="button" id="modal-close" aria-label="Close modal" class="w-8 h-8 rounded-full bg-concrete text-void font-bold flex items-center justify-center hover:bg-silver transition-colors cursor-pointer">
+          ✕
+        </button>
+      </div>
+      <div class="p-6 sm:p-8 overflow-y-auto">
+        <h3 id="modal-title" class="font-display font-extrabold text-2xl sm:text-3xl text-concrete leading-tight mb-3"></h3>
+        <span id="modal-metric" class="inline-block font-mono text-xs font-bold uppercase px-3 py-1 rounded-full bg-charcoal border border-steel text-concrete mb-5"></span>
+        <p class="font-mono text-[11px] uppercase tracking-wider text-silver mb-2">Overview</p>
+        <p id="modal-desc" class="text-sm sm:text-base leading-relaxed text-concrete/90 mb-6"></p>
+        <p class="font-mono text-[11px] uppercase tracking-wider text-silver mb-2">Tech Stack</p>
+        <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COPY TOAST -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="px-4 py-3 rounded-xl bg-concrete text-void font-mono text-xs font-bold flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-void"></span>
+      <span id="toast-text">Copied!</span>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
