@@ -133,7 +133,7 @@ export function initializeAnimations() {
     // Compute mouse velocity
     const dx = mouse.x - lastMouse.x;
     const dy = mouse.y - lastMouse.y;
-    velocity = Math.min(240, Math.hypot(dx, dy));
+    velocity = Math.min(240, Math.hypot(dx, dy)*3);
     lastMouse.x = mouse.x;
     lastMouse.y = mouse.y;
     smoothVel += (velocity - smoothVel) * 0.14;
